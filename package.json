@@ -1,0 +1,10 @@
+{
+  "name": "hashkit",
+  "version": "0.1.0",
+  "description": "SHA-256 and HMAC-SHA256 calculator with a pure-JS implementation verified against FIPS/RFC test vectors. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.js"
+  }
+}
