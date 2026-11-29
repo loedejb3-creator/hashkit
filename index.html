@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>hashkit — SHA-256 & HMAC calculator</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">hashkit</span>
+    <span class="tagline">SHA-256 and HMAC-SHA256, computed locally — implementation verified against FIPS and RFC vectors</span>
+  </header>
+
+  <main class="card">
+    <div class="tabs">
+      <button id="tabSha" class="active" type="button">SHA-256</button>
+      <button id="tabHmac" type="button">HMAC-SHA256</button>
+    </div>
+
+    <section id="paneSha">
+      <label class="field"><span>Input (UTF-8)</span>
+        <textarea id="msg" spellcheck="false">abc</textarea>
+      </label>
+      <div class="outrow" id="shaOut"></div>
+    </section>
+
+    <section id="paneHmac" class="hidden">
+      <label class="field"><span>Key (UTF-8)</span>
+        <input id="hmacKey" spellcheck="false" value="secret">
+      </label>
+      <label class="field"><span>Message (UTF-8)</span>
+        <textarea id="hmacMsg" spellcheck="false">what do ya want for nothing?</textarea>
+      </label>
+      <div class="outrow" id="hmacOut"></div>
+    </section>
+
+    <p class="note">
+      The SHA-256 implementation here is written from scratch and verified against the
+      FIPS 180-4 test vectors and RFC 4231 HMAC vectors in CI, plus differential tests
+      against a native library. For production crypto, use your platform's library —
+      this tool is for inspection and learning.
+    </p>
+  </main>
+
+  <footer class="foot">
+    All hashing runs locally in your tab. Nothing is uploaded or stored. Keys and
+    messages stay in memory only.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
